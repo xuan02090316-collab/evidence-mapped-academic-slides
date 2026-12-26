@@ -1,0 +1,16 @@
+{
+  "case_id": "synthetic-demo-001",
+  "output_contract": {
+    "presentation": "string",
+    "pdf": "string",
+    "previews": "array",
+    "evidence_map": "string",
+    "status": "string",
+    "uncertainty": "array"
+  },
+  "constraints": {
+    "slide_count": 2,
+    "audience": "synthetic interface demonstration",
+    "language": "zh-CN"
+  }
+}

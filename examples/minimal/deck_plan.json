@@ -1,0 +1,32 @@
+{
+  "case_id": "synthetic-demo-001",
+  "title": "合成接口示例",
+  "audience": "接口测试",
+  "language": "zh-CN",
+  "slide_count": 2,
+  "slides": [
+    {
+      "number": 1,
+      "title": "合成接口示例",
+      "subtitle": "非正式案例；不包含科研结论",
+      "claim": "验证可编辑演示稿生成流程",
+      "narrative_role": "transition",
+      "layout": "Title Slide",
+      "bullets": [],
+      "notes": "本页仅用于接口演示。",
+      "evidence_ids": []
+    },
+    {
+      "number": 2,
+      "title": "流程与边界",
+      "claim": "实际任务必须从真实材料建立证据映射",
+      "narrative_role": "method",
+      "bullets": [
+        "合成示例只验证标题、正文和备注的可编辑性。",
+        "缺少真实论文与渲染器时必须标记部分完成。"
+      ],
+      "notes": "正式案例需补充逐项来源定位并检查实际渲染。",
+      "evidence_ids": []
+    }
+  ]
+}
