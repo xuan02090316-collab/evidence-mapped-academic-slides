@@ -12,6 +12,7 @@ import shutil
 import re
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 
 from PIL import Image
@@ -145,12 +146,15 @@ def main() -> int:
                 break
         elif renderer == "powerpoint":
             powershell = shutil.which("pwsh") or shutil.which("powershell")
-            helper = Path(__file__).with_name("render_powerpoint.ps1")
-            if not powershell or not helper.is_file():
-                attempts.append({"renderer": "powerpoint", "ok": False, "error": "PowerShell or render_powerpoint.ps1 unavailable"})
+            helper_source = Path(__file__).with_name("render_powerpoint.ps1.txt")
+            if not powershell or not helper_source.is_file():
+                attempts.append({"renderer": "powerpoint", "ok": False, "error": "PowerShell or render_powerpoint.ps1.txt unavailable"})
                 continue
-            command = [powershell, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(helper), "-Deck", str(args.deck.resolve()), "-Pdf", str(pdf_path), "-PreviewDir", str(args.preview_dir)]
-            result = run_command(command, args.timeout)
+            with tempfile.TemporaryDirectory(prefix="academic-slide-render-") as temp_dir:
+                helper = Path(temp_dir) / "render_powerpoint.ps1"
+                shutil.copyfile(helper_source, helper)
+                command = [powershell, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(helper), "-Deck", str(args.deck.resolve()), "-Pdf", str(pdf_path), "-PreviewDir", str(args.preview_dir)]
+                result = run_command(command, args.timeout)
             result["ok"] = result.get("exit_code") == 0 and pdf_path.is_file() and any(args.preview_dir.iterdir())
             attempts.append({"renderer": "powerpoint", **result})
             if result.get("ok"):
